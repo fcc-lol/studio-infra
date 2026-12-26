@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { getCookie } from "../utils/cookies";
 
 const useGetAirtableRecord = (lookupId) => {
   const [record, setRecord] = useState(null);
@@ -14,24 +15,19 @@ const useGetAirtableRecord = (lookupId) => {
 
     const fetchData = async () => {
       try {
-        const url = `https://api.airtable.com/v0/${encodeURIComponent(
-          import.meta.env.REACT_APP_AIRTABLE_BASE_ID
-        )}/${encodeURIComponent(
-          import.meta.env.REACT_APP_AIRTABLE_TABLE_ID
-        )}?filterByFormula=ID%3D${encodeURIComponent(lookupId)}`;
-        const response = await fetch(url, {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${import.meta.env.REACT_APP_AIRTABLE_API_TOKEN}`
-          }
-        });
+        const response = await fetch(
+          `https://studio-infra-server.fcc.lol/inventory/${encodeURIComponent(
+            lookupId
+          )}`,
+          { headers: { Authorization: `Bearer ${getCookie("authToken")}` } }
+        );
 
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
 
         const data = await response.json();
-        setRecord(data.records[0]);
+        setRecord(data.record);
       } catch (error) {
         setError(error);
       } finally {
