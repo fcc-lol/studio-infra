@@ -15,14 +15,14 @@ const useGetAirtableRecord = (lookupId) => {
     const fetchData = async () => {
       try {
         const url = `https://api.airtable.com/v0/${encodeURIComponent(
-          process.env.REACT_APP_AIRTABLE_BASE_ID
+          import.meta.env.REACT_APP_AIRTABLE_BASE_ID
         )}/${encodeURIComponent(
-          process.env.REACT_APP_AIRTABLE_TABLE_ID
+          import.meta.env.REACT_APP_AIRTABLE_TABLE_ID
         )}?filterByFormula=ID%3D${encodeURIComponent(lookupId)}`;
         const response = await fetch(url, {
           method: "GET",
           headers: {
-            Authorization: `Bearer ${process.env.REACT_APP_AIRTABLE_API_TOKEN}`
+            Authorization: `Bearer ${import.meta.env.REACT_APP_AIRTABLE_API_TOKEN}`
           }
         });
 
